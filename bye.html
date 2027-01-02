@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>A.G ke liye</title>
+<meta name="claude:search" content="A Hinglish greeting page for A.G that changes between morning, afternoon, evening and night, with animated shayari, date and clock.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+html{background:#0b1033}
+body{background:radial-gradient(circle at 50% 0,#2d2a72,#0b1033 70%);color:#f4f1ff;font-family:'Baloo 2',system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:16px;box-sizing:border-box}
+#icon{font-size:min(7rem,14vh);filter:drop-shadow(0 0 30px #ffd66b);animation:float 4s ease-in-out infinite}
+h1{margin:0;min-height:1.2em;font-size:clamp(2.2rem,10vw,4.5rem);line-height:1.2;color:#ffd66b;animation:glow 2.5s ease-in-out infinite}
+#msg{margin:0;max-width:16ch;min-height:5em;font-size:clamp(1.8rem,8vw,3.4rem);font-weight:800;line-height:1.25}
+#msg span{display:inline-block;text-shadow:0 0 18px currentColor}
+#when{color:#a9b4ff;font-size:1.05rem;font-variant-numeric:tabular-nums}
+#date,#time{display:block}
+#time{font-size:1.25rem;color:#fff}
+i{position:fixed;pointer-events:none;font-style:normal}
+.dot{width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite}
+.shoot{width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff);animation:shoot 4s linear infinite;opacity:0}
+.fly{width:7px;height:7px;border-radius:50%;background:#d8ff7a;box-shadow:0 0 14px 5px #d8ff7a88;animation:fly 7s ease-in-out infinite alternate}
+.cloud{font-size:5rem;opacity:.25;left:-30vw;animation:drift linear infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(-8deg)}}
+@keyframes glow{50%{text-shadow:0 0 40px #ff8fd0,0 0 70px #8f7bff;transform:scale(1.05)}}
+@keyframes tw{50%{opacity:.1;transform:scale(2)}}
+@keyframes shoot{0%{opacity:1;transform:rotate(25deg) translateX(0)}30%,100%{opacity:0;transform:rotate(25deg) translateX(80vw)}}
+@keyframes fly{33%{transform:translate(40px,-60px);opacity:.3}66%{transform:translate(-50px,-20px)}to{transform:translate(20px,50px)}}
+@keyframes drift{to{transform:translateX(160vw)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.shoot{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="icon"></div>
+<h1 id="hi"></h1>
+<p id="msg"></p>
+<div id="when"><span id="date"></span><span id="time"></span></div>
+</main>
+<script>
+const P={
+morning:{hi:'Good Morning',icon:'🌞',a:'#b8486b',b:'#2b1b55',g:'#ffd66b',fly:'🦋',s:['Uthiye, muskuraiye,|aaj ka din aapka hai. 🌞','Phoolon si taazgi ho,|din bhar khushi saath ho. 🌷','Har subah nayi umeed laaye,|aapka har kaam ban jaaye. 🌈','Thandi hawa, meethi dhoop,|khila rahe aapka roop. 🌼','Suraj ki pehli kiran aapke naam,|khushiyon se bhari ho har ek shaam. 🌸','Nayi subah, naya ujaala,|din ho aapka sabse nirala. ✨','Chai ki chuski, hawa suhani,|muskaan se shuru ho aaj ki kahani. ☕']},
+afternoon:{hi:'Good Afternoon',icon:'⛅',a:'#1677a8',b:'#10264f',g:'#ffe27a',fly:'🌼',s:['Thoda paani, thoda aaram,|phir karna baaki kaam. 🥤','Din ki raftaar tez sahi,|aapki muskaan kam na ho. 😊','Dhoop ho chaahe kitni tez,|aapka mood rahe fresh. 🍉','Lunch hua ho to muskurao,|nahi hua to pehle khao. 🍽️','Dopahar ki dhoop mein chhaanv mile,|aapko har kadam pe muskaan mile. 🌼','Kaam ke beech thoda aaram,|ek pyaari si wish aapke naam. 🍃','Din aadha guzra, umeed hai poori,|aapki har khwahish na rahe adhoori. 💛']},
+evening:{hi:'Good Evening',icon:'🌇',a:'#c4552d',b:'#2a1448',g:'#ffb65c',fly:'🏮',s:['Chai garam, shaam naram,|door ho saare gham. ☕','Sooraj chala apne ghar,|aap bhi ab aaram kar. 🌅','Shaam ke taare jab aayein,|nayi khushiyan saath laayein. 🌟','Din bhar ki mehnat ke baad,|sukoon rahe aapke saath. 🍃','Dhalti shaam ka rang gulaabi,|aapki baatein hon khushiyon wali. 🌇','Shaam suhani, hawa mein narmi,|dil ko sukoon de yeh mausam ki garmi. 🍂','Diye jale aur thakaan dhale,|aapke chehre pe muskaan khile. 🪔']},
+night:{hi:'Good Night',icon:'🌙',a:'#2d2a72',b:'#0b1033',g:'#ffd66b',fly:'✨',s:['Aaj ki thakaan yahin chhod do,|meethe sapne. ✨','Chand pehra de raha hai,|aap aaram se so jao. 🌙','Kal ki subah aapke liye|achhi khabar laaye. 🌸','Aankhein band, tension band.|Good night! 😴','Aapke sapne|taaron jaise chamkein. 🌟','Aaj jo bhi hua,|kal ek nayi shuruaat hai. 🌈','Muskurate hue sona,|muskurate hue uthna. 😊','Raat shaant ho|aur neend gehri ho. 💫','Phone side mein rakho,|sapne intezaar kar rahe hain. 📵','Dil halka rahe|aur neend meethi. 💛','Kal phir milenge|ek nayi wish ke saath. 🎁','Thandi raat, garam razai|aur pyaare sapne. 🛌','Aaj ke liye shabaash,|ab aaram. 👏','Chaand sitaaron ki mehfil saji hai,|meethe sapnon ki raat chali hai. 🌙','Aankhon mein neend, hothon pe hansi,|raat aapki ho sukoon se basi. 💫','Aap khush rahein, bas yahi dua hai,|har raat aapke liye nayi subah hai. 🤲']}};
+const $=id=>document.getElementById(id),R=Math.random,C=['#ffd23f','#ff8fbd','#7fe9ff','#a6ff9e','#ffb070','#dcb8ff'];
+let now,k=0,next,head;
+function add(cls,css,text){const e=document.createElement('i');e.className=cls;e.style.cssText=css;e.textContent=text||'';document.body.append(e);return e}
+for(let i=0;i<40;i++)add('dot',`left:${R()*100}%;top:${R()*100}%;animation-delay:${-R()*3}s`);
+for(let i=0;i<3;i++){add('shoot',`left:${R()*50}%;top:${5+R()*35}%;animation-delay:${i*1.5}s`);add('cloud',`top:${8+i*30}%;animation-duration:${30+i*12}s;animation-delay:${-i*11}s`,'☁️')}
+const flies=Array.from({length:9},()=>add('fly',`left:${R()*90}%;top:${R()*90}%;animation-delay:${-R()*8}s`));
+function type(text){clearTimeout(head);let i=0;(function step(){$('hi').textContent=text.slice(0,++i);if(i<text.length)head=setTimeout(step,130)})()}
+function say(){clearTimeout(next);const el=$('msg'),list=P[now].s;el.textContent='';let n=0;
+list[k++%list.length].split('|').forEach(line=>{const row=document.createElement('div');el.append(row);line.split(' ').forEach(w=>{const s=document.createElement('span');s.textContent=w;s.style.color=C[n%6];row.append(s,' ');s.animate([{opacity:0,transform:'translateY(26px) scale(.3) rotate(-15deg)'},{opacity:1,transform:'translateY(-6px) scale(1.18)',offset:.7},{opacity:1,transform:'none'}],{duration:650,delay:n++*220,fill:'backwards'})})});
+next=setTimeout(say,n*220+6000)}
+function tick(){const d=new Date(),h=d.getHours(),p=h<5||h>=21?'night':h<12?'morning':h<17?'afternoon':'evening';
+$('date').textContent='📅 '+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+$('time').textContent='⏰ '+d.toLocaleTimeString('en-IN');
+if(p===now)return;now=p;k=d.getDate();const t=P[p],s=document.documentElement.style;
+s.setProperty('--a',t.a);s.setProperty('--b',t.b);s.setProperty('--g',t.g);$('icon').textContent=t.icon;type(t.hi+', A.G');say()}
+tick();setInterval(tick,1000);
+addEventListener('pointerdown',e=>{for(let i=0;i<12;i++){const s=add('',`left:${e.clientX}px;top:${e.clientY}px`,['✨','💛','⭐','🌸'][i%4]),a=i/12*6.283;s.animate([{opacity:1},{transform:`translate(${Math.cos(a)*110}px,${Math.sin(a)*110}px) rotate(360deg)`,opacity:0}],900).onfinish=()=>s.remove()}});
+</script>
+</body>
+</html>
